@@ -1,0 +1,7 @@
+{
+  "name": "Expiry",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

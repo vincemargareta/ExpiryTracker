@@ -1,0 +1,104 @@
+ion-content {
+  --background: #ffffff;
+}
+
+.upload-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  
+  .upload-box {
+    width: 100%;
+    height: 140px;
+    border: 2px dashed #b2dfdb;
+    border-radius: 12px;
+    background: #f1f8f7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #005d4b;
+
+    ion-icon { font-size: 40px; }
+    p { font-size: 14px; font-weight: 500; margin-top: 8px; color: #005d4b; }
+  }
+}
+
+.form-list {
+  background: transparent;
+
+  .input-group {
+    margin-bottom: 15px;
+    ion-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #333;
+      margin-left: 5px;
+    }
+  }
+
+  .custom-input {
+    --background: #f9f9f9;
+    --border-radius: 8px;
+    --padding-start: 12px;
+    border: 1px solid #ddd;
+    margin-top: 5px;
+    height: 45px;
+    color: #333;
+    --color: #333;
+    
+    ion-input, ion-select {
+      --color: #333;
+      color: #333;
+    }
+  }
+}
+
+.category-section {
+  margin: 15px 0;
+  ion-label { font-weight: bold; font-size: 13px; color: #333; }
+  
+  .category-grid {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+
+    .category-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid #ddd;
+      background: #ffffff;
+      border-radius: 10px;
+      color: #666;
+
+      &.active {
+        border-color: #005d4b;
+        background: #e0f2f1;
+        color: #005d4b;
+        font-weight: bold;
+      }
+
+      ion-icon { font-size: 24px; margin-bottom: 4px; }
+      span { font-size: 12px; }
+    }
+  }
+}
+
+.submit-btn {
+  --background: #005d4b;
+  color: white;
+  --border-radius: 10px;
+  margin-top: 30px;
+  font-weight: bold;
+  height: 50px;
+}
+
+ion-modal.datetime-modal {
+  --width: 330px;
+  --height: 440px;
+  --border-radius: 16px;
+  --box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,70 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #005d4b; color: white;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detail Barang</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="editItem()">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="item">
+  <div class="image-preview" style="text-align: center;">
+    <img *ngIf="item.foto" [src]="item.foto" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;" />
+    <ion-icon *ngIf="!item.foto" name="image-outline" style="font-size: 80px; color: #add8e6; padding: 20px 0;"></ion-icon>
+  </div>
+
+  <div class="status-banner" [ngClass]="item.status">
+    <ion-icon name="alert-circle"></ion-icon>
+    <div>
+      <h3 *ngIf="item.status === 'expired'">Sudah Kedaluwarsa!</h3>
+      <h3 *ngIf="item.status === 'warning'">Segera Kedaluwarsa!</h3>
+      <h3 *ngIf="item.status === 'safe'">Masih Aman</h3>
+      <p *ngIf="daysDifference < 0">Lewat {{ -daysDifference }} hari</p>
+      <p *ngIf="daysDifference === 0">Kedaluwarsa hari ini!</p>
+      <p *ngIf="daysDifference > 0">{{ daysDifference }} hari lagi</p>
+    </div>
+  </div>
+
+  <ion-list lines="full">
+    <ion-item>
+      <ion-label>
+        <p>Nama</p>
+        <h2>{{ item.nama }}</h2>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <p>Kategori</p>
+        <h2>{{ item.kategori }}</h2>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <p>Lokasi</p>
+        <h2>{{ item.lokasi }}</h2>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <p>Tgl Exp</p>
+        <h2 [style.color]="item.status === 'expired' ? '#d32f2f' : '#333'" style="font-weight: bold;">
+          {{ item.tanggalExp | date:'dd MMM yyyy' }}
+        </h2>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div class="action-buttons">
+    <ion-button expand="block" fill="outline" class="btn-edit" (click)="editItem()">
+      EDIT
+    </ion-button>
+    <ion-button expand="block" fill="outline" color="danger" class="btn-delete" (click)="deleteItem()">
+      HAPUS
+    </ion-button>
+  </div>
+</ion-content>

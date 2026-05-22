@@ -1,0 +1,88 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #005d4b; color: white;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEdit ? 'Edit Barang' : 'Tambah Barang' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="upload-container" (click)="ambilFoto()">
+    <div class="upload-box" *ngIf="!fotoUrl">
+      <ion-icon name="image-outline"></ion-icon>
+      <p>Ambil / Upload Foto</p>
+    </div>
+    <div *ngIf="fotoUrl" class="upload-box" style="padding: 0; overflow: hidden; border: none;">
+      <img [src]="fotoUrl" style="width: 100%; height: 100%; object-fit: cover;" />
+    </div>
+  </div>
+
+  <ion-list lines="none" class="form-list">
+    <div class="input-group">
+      <ion-label>Nama Barang *</ion-label>
+      <ion-item class="custom-input">
+        <ion-input placeholder="Masukkan nama..." [(ngModel)]="namaBarang"></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="category-section">
+      <ion-label>Kategori *</ion-label>
+      <div class="category-grid">
+        <div class="category-item" [class.active]="kategoriDipilih === 'Makanan'" (click)="pilihKategori('Makanan')">
+          <ion-icon name="restaurant-outline"></ion-icon>
+          <span>Makanan</span>
+        </div>
+        <div class="category-item" [class.active]="kategoriDipilih === 'Obat'" (click)="pilihKategori('Obat')">
+          <ion-icon name="medkit-outline"></ion-icon>
+          <span>Obat</span>
+        </div>
+        <div class="category-item" [class.active]="kategoriDipilih === 'Skincare'" (click)="pilihKategori('Skincare')">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          <span>Skincare</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+        <ion-label style="margin: 0;">Lokasi Penyimpanan *</ion-label>
+        <ion-button fill="clear" size="small" (click)="tambahLokasi()" style="margin: 0; --padding-end: 0; font-size: 0.75rem; --color: #005d4b;">
+          + Tambah Lokasi
+        </ion-button>
+      </div>
+      <ion-item class="custom-input">
+        <ion-select placeholder="Pilih lokasi..." interface="popover" [(ngModel)]="lokasiSimpan">
+          <ion-select-option *ngFor="let loc of lokasiList" [value]="loc">{{ loc }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="input-group">
+      <ion-label>Tanggal Kedaluwarsa *</ion-label>
+      <ion-item class="custom-input" id="open-calendar" button="true" detail="false">
+        <ion-text *ngIf="tanggalExp" style="flex: 1; color: #333; font-size: 15px;">{{ tanggalExp | date:'dd MMM yyyy' }}</ion-text>
+        <ion-text *ngIf="!tanggalExp" style="flex: 1; color: #999; font-size: 15px;">Pilih tanggal...</ion-text>
+        <ion-icon name="calendar" slot="end" style="color: #005d4b; font-size: 22px;"></ion-icon>
+      </ion-item>
+
+      <ion-modal trigger="open-calendar" class="datetime-modal">
+        <ng-template>
+          <ion-datetime
+            presentation="date"
+            [(ngModel)]="tanggalExp"
+            showDefaultButtons="true"
+            doneText="Selesai"
+            cancelText="Batal"
+            color="primary"
+            max="2040">
+          </ion-datetime>
+        </ng-template>
+      </ion-modal>
+    </div>
+  </ion-list>
+
+  <ion-button expand="block" class="submit-btn" (click)="simpan()">
+    {{ isEdit ? 'SIMPAN PERUBAHAN' : 'SIMPAN BARANG' }}
+  </ion-button>
+</ion-content>

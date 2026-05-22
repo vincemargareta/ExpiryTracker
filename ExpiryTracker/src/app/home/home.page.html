@@ -1,0 +1,161 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #005d4b; color: white; --padding-top: 15px; --padding-bottom: 10px;">
+    <div slot="start" style="padding-left: 10px;">
+      <img src="assets/icon/icon.png" style="width: 45px; height: 45px;" />
+    </div>
+    <ion-title style="font-size: 1.5rem; font-weight: 800; line-height: 1.2;">
+      ExpiryTracker
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light" id="open-notif-modal" style="position: relative;">
+        <ion-icon slot="icon-only" name="notifications"></ion-icon>
+        <ion-badge color="danger" *ngIf="unreadNotifCount > 0" class="notif-badge">{{ unreadNotifCount }}</ion-badge>
+      </ion-button>
+      <ion-button color="light" routerLink="/statistik">
+        <ion-icon slot="icon-only" name="stats-chart"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="summary-wrapper">
+    <div class="summary-box expired">
+      <ion-icon name="alert-circle"></ion-icon>
+      <span class="count">{{ summary.expired }}</span>
+      <span class="label">Expired</span>
+    </div>
+    <div class="summary-box warning">
+      <ion-icon name="warning"></ion-icon>
+      <span class="count">{{ summary.warning }}</span>
+      <span class="label">Segera</span>
+    </div>
+    <div class="summary-box safe">
+      <ion-icon name="checkmark-circle"></ion-icon>
+      <span class="count">{{ summary.safe }}</span>
+      <span class="label">Aman</span>
+    </div>
+  </div>
+
+  <div class="ion-padding-horizontal">
+    <ion-searchbar placeholder="Cari barang..." (ionInput)="onSearchChange($event)"></ion-searchbar>
+  </div>
+
+  <div class="category-scroll">
+    <ion-chip [class.active]="selectedCategory === 'Semua'" (click)="filterData('Semua')">
+      <ion-icon name="grid"></ion-icon>
+      <ion-label>Semua</ion-label>
+    </ion-chip>
+    <ion-chip [class.active]="selectedCategory === 'Makanan'" (click)="filterData('Makanan')">
+      <ion-icon name="fast-food"></ion-icon>
+      <ion-label>Makanan</ion-label>
+    </ion-chip>
+    <ion-chip [class.active]="selectedCategory === 'Obat'" (click)="filterData('Obat')">
+      <ion-icon name="medkit"></ion-icon>
+      <ion-label>Obat</ion-label>
+    </ion-chip>
+    <ion-chip [class.active]="selectedCategory === 'Skincare'" (click)="filterData('Skincare')">
+      <ion-icon name="sparkles"></ion-icon>
+      <ion-label>Skincare</ion-label>
+    </ion-chip>
+  </div>
+
+  <div class="ion-padding-horizontal" style="margin-top: 10px;">
+    <!-- Suggestion 1: Empty State -->
+    <div *ngIf="products.length === 0" class="empty-state">
+      <ion-icon name="archive-outline" class="empty-icon"></ion-icon>
+      <h3>Belum ada barang</h3>
+      <p>Yuk, catat barang pertamamu agar tidak terlewat tanggal kedaluwarsanya!</p>
+    </div>
+
+    <ion-list lines="none" *ngIf="products.length > 0">
+      <ion-item-sliding *ngFor="let item of products">
+        <ion-item class="item-card" (click)="goToDetail(item)" button="true">
+          <div slot="start" [class]="'dot ' + item.status"></div>
+          
+          <ion-avatar slot="start" *ngIf="item.foto" style="margin-right: 10px; width: 45px; height: 45px; border: 2px solid #f0f0f0;">
+            <img [src]="item.foto" />
+          </ion-avatar>
+
+          <ion-label>
+            <h3 style="font-weight: 700; font-size: 1rem; color: #333; margin-bottom: 2px;">{{ item.nama }}</h3>
+            <p style="font-size: 0.85rem; color: #888;">{{ item.kategori }} • {{ item.lokasi }}</p>
+            
+            <!-- Suggestion 2: Days Left -->
+            <p [class]="'days-left ' + item.status">
+              <ion-icon [name]="item.status === 'expired' ? 'alert-circle' : 'time-outline'"></ion-icon>
+              {{ getDaysLeft(item.tanggalExp) }}
+            </p>
+          </ion-label>
+
+          <div slot="end" class="card-end">
+            <div [class]="'badge ' + item.status">
+              {{ item.status === 'expired' ? 'EXPIRED' : (item.tanggalExp | date:'dd MMM') }}
+            </div>
+          </div>
+
+          <!-- Suggestion 5: Progress Bar -->
+          <div class="progress-container">
+            <div [class]="'progress-bar ' + item.status"></div>
+          </div>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="deleteItem(item.id)" style="border-radius: 0 12px 12px 0;">
+            <ion-icon slot="icon-only" name="trash"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button style="--background: #005d4b;" (click)="goToAdd()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Modal Histori Notifikasi -->
+  <ion-modal trigger="open-notif-modal" class="notif-modal">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar>
+          <ion-title style="font-weight: 700; color: #005d4b;">Histori Notifikasi</ion-title>
+          <ion-buttons slot="end">
+            <ion-button *ngIf="notifications.length > 0" (click)="clearAllNotifs()" color="danger" style="font-weight: bold; font-size: 0.85rem; margin-right: 5px;">
+              Bersihkan
+            </ion-button>
+            <ion-button (click)="closeModal()" color="dark">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding" style="--background: #f4f5f8;">
+        <div *ngIf="notifications.length === 0" class="empty-state">
+          <ion-icon name="notifications-off-outline" class="empty-icon"></ion-icon>
+          <h3>Belum ada notifikasi</h3>
+          <p>Semua barang Anda dalam kondisi aman!</p>
+        </div>
+        
+        <ion-list lines="none" *ngIf="notifications.length > 0" style="background: transparent;">
+          <ion-item *ngFor="let notif of notifications" class="notif-card">
+            <ion-icon [name]="notif.type === 'danger' ? 'close-circle' : 'alert-circle'" slot="start" 
+                      [style.color]="notif.type === 'danger' ? '#d9534f' : '#f0ad4e'" 
+                      style="font-size: 28px; margin-top: 10px; align-self: flex-start;"></ion-icon>
+            <ion-label class="ion-text-wrap" style="margin-top: 10px; margin-bottom: 10px;">
+              <h3 style="font-weight: bold; font-size: 16px; color: #333;">{{ notif.title }}</h3>
+              <p style="color: rgba(0,0,0,0.8); font-size: 14px; margin-top: 4px;">{{ notif.body }}</p>
+              <p style="font-size: 12px; font-weight: bold; margin-top: 8px; color: #005d4b;">
+                <ion-icon name="time-outline" style="vertical-align: middle; margin-right: 4px;"></ion-icon>{{ notif.time }}
+              </p>
+            </ion-label>
+            <ion-button fill="clear" color="medium" slot="end" (click)="deleteNotif(notif.id)" style="align-self: flex-start; margin-top: 5px; --padding-end: 0;">
+              <ion-icon slot="icon-only" name="trash-outline" style="font-size: 20px;"></ion-icon>
+            </ion-button>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

@@ -1,0 +1,45 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #005d4b; color: white;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Statistik</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card class="stat-card">
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">Distribusi Kategori</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="chart-container" style="position: relative; height: 200px; width: 100%; display: flex; justify-content: center; align-items: center;">
+        <canvas #pieChart></canvas>
+        <div class="donut-inner" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none;">
+          <span class="total-num" style="display: block; font-size: 28px; font-weight: bold; color: #333;">{{ totalBarang }}</span>
+          <span class="total-label" style="font-size: 12px; color: #888;">barang</span>
+        </div>
+      </div>
+
+      <ion-list lines="none" class="legend-list">
+        <ion-item *ngFor="let cat of categoryStats">
+          <div slot="start" [class]="'dot ' + cat.colorClass"></div>
+          <ion-label>{{ cat.name }}</ion-label>
+          <ion-note slot="end" color="dark">{{ cat.count }} ({{ cat.percent }}%)</ion-note>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="status-section ion-padding-top">
+    <h3 class="section-title">Status Barang</h3>
+    
+    <div class="status-row" *ngFor="let stat of statusStats">
+      <span class="status-label">{{ stat.label }}</span>
+      <div class="progress-container">
+        <div class="progress-bar" [style.width]="stat.percent + '%'" [class]="stat.colorClass"></div>
+      </div>
+      <span class="status-count">{{ stat.count }}</span>
+    </div>
+  </div>
+</ion-content>

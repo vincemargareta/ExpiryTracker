@@ -1,0 +1,189 @@
+ion-content {
+  --background: #ffffff;
+}
+
+// 1. Styling Kotak Angka
+.summary-wrapper {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  gap: 12px;
+
+  .summary-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 5px;
+    border-radius: 18px;
+
+    .count { font-size: 1.6rem; font-weight: 800; }
+    .label { font-size: 0.75rem; font-weight: 600; margin-top: 4px; }
+    ion-icon { font-size: 24px; margin-bottom: 5px; }
+
+    &.expired { background: #fff1f3; color: #d9534f; }
+    &.warning { background: #fff9e6; color: #f0ad4e; }
+    &.safe { background: #f0f9f4; color: #5cb85c; }
+  }
+}
+
+// 2. Styling Chip Filter
+.category-scroll {
+  display: flex;
+  overflow-x: auto;
+  padding: 0 20px;
+  gap: 8px;
+  &::-webkit-scrollbar { display: none; }
+
+  ion-chip {
+    --background: #ffffff;
+    border: 1px solid #e0e0e0;
+    color: #666;
+    font-weight: 600;
+    margin: 0;
+
+    ion-icon { margin-right: 5px; color: inherit; }
+
+    &.active {
+      --background: #006b54;
+      color: white;
+      border: none;
+    }
+  }
+}
+
+ion-list {
+  background: transparent;
+}
+
+.item-card {
+  --background: #ffffff;
+  --padding-start: 15px;
+  --inner-padding-end: 15px;
+  border: 1px solid #f0f0f0;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  position: relative;
+  overflow: hidden;
+
+  .days-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 4px;
+
+    &.expired { color: #d9534f; }
+    &.warning { color: #f0ad4e; }
+    &.safe { color: #5cb85c; }
+  }
+
+  .card-end {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 15px;
+    &.expired { background: #d9534f; }
+    &.warning { background: #f0ad4e; }
+    &.safe { background: #5cb85c; }
+  }
+
+  .badge {
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    min-width: 70px;
+    text-align: center;
+
+    &.expired { background: #fff1f3; color: #d9534f; border: none; }
+    &.warning { background: #fff9e6; color: #f0ad4e; border: none; }
+    &.safe { background: #f0f9f4; color: #5cb85c; border: none; }
+  }
+}
+
+.progress-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #f0f0f0;
+
+  .progress-bar {
+    height: 100%;
+    
+    &.expired { width: 100%; background: #d9534f; }
+    &.warning { width: 60%; background: #f0ad4e; }
+    &.safe { width: 25%; background: #5cb85c; }
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: #888;
+
+  .empty-icon {
+    font-size: 80px;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+  }
+
+  h3 {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+ion-searchbar {
+  --background: #f4f5f8;
+  --color: #333;
+  --placeholder-color: #888;
+  --icon-color: #666;
+  --clear-button-color: #666;
+  --border-radius: 15px;
+  padding-inline-start: 0;
+  padding-inline-end: 0;
+}
+
+.notif-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  border-radius: 50%;
+  padding: 4px 6px;
+  font-size: 0.6rem;
+  border: 2px solid #005d4b;
+}
+
+.notif-modal {
+  --border-radius: 20px 20px 0 0;
+}
+
+.notif-card {
+  --background: #ffffff;
+  --padding-start: 15px;
+  --inner-padding-end: 15px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 2px solid #005d4b;
+}
